@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSON tiedoston luku</title>
+  </head>
+  <body>
+    <h1>JSON-tiedoston käsittely</h1>
+
+    <button onclick="parseFile()">Valitse JSON-tiedosto</button>
+
+    <script>
+      function parseFile() {
+        var fileInput = document.createElement("input");
+        fileInput.setAttribute("type", "file");
+
+        fileInput.onchange = function () {
+          var file = fileInput.files[0];
+
+          var reader = new FileReader();
+          reader.onload = function () {
+            //json.parse
+            const obj = JSON.parse(reader.result, function (key, value) {
+              if (key === "birth") {
+                return new Date(value);
+              }
+              return value;
+            });
+
+            //nettisivulla Inspect -> Console, niin näkee konsolin logit.
+
+            console.log("Koko objekti:", obj);
+            console.log("Nimi:", obj.name);
+            console.log("Syntymäaika:", obj.birth);
+          };
+
+          reader.readAsText(file);
+        };
+
+        fileInput.click();
+      }
+    </script>
+  </body>
+</html>

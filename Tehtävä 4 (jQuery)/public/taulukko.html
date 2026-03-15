@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puhelinluettelo - Taulukko</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Koko puhelinluettelo</h1>
+
+      <table id="henkilotTaulukko">
+        <thead>
+          <tr>
+            <th>Nimi</th>
+            <th>Puhelinnumero</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p>
+        <a href="index.html">Takaisin pääsivulle</a>
+      </p>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $.getJSON("http://localhost:3000/data", function (data) {
+          let rivit = "";
+
+          $.each(data, function (index, henkilo) {
+            rivit += `
+              <tr>
+                <td>${henkilo.nimi}</td>
+                <td>${henkilo.puhelin}</td>
+              </tr>
+            `;
+          });
+
+          $("#henkilotTaulukko tbody").html(rivit);
+        }).fail(function () {
+          alert("Datan haku epäonnistui.");
+        });
+      });
+    </script>
+  </body>
+</html>
