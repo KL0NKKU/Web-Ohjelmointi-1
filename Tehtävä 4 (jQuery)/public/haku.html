@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puhelinluettelo - Haku</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        $('[name="submit"]').click(function () {
+          let haettavaNimi = $("#nimi").val().trim().toLowerCase();
+
+          $.getJSON("http://localhost:3000/data", function (data) {
+            let loytyi = false;
+
+            $.each(data, function (index, henkilo) {
+              if (henkilo.nimi.toLowerCase() === haettavaNimi) {
+                $("#puhelin").val(henkilo.puhelin);
+                loytyi = true;
+                return false;
+              }
+            });
+
+            if (!loytyi) {
+              $("#puhelin").val("Numeroa ei löytynyt");
+            }
+          }).fail(function () {
+            alert("Datan haku epäonnistui.");
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hae puhelinnumero</h1>
+
+      <form id="form" name="form" onsubmit="return false;">
+        <label for="nimi">Syötä nimi:</label><br />
+        <input
+          name="nimi"
+          id="nimi"
+          type="text"
+          value=""
+          maxlength="35"
+          size="35"
+        />
+        <br /><br />
+
+        <label for="puhelin">Puhelinnumero:</label><br />
+        <input
+          name="puhelin"
+          id="puhelin"
+          type="text"
+          value=""
+          maxlength="35"
+          size="35"
+          readonly
+        />
+        <br /><br />
+
+        <input name="submit" type="button" value="Hae puhelinnumero" />
+      </form>
+
+      <p>
+        <a href="index.html">Takaisin pääsivulle</a>
+      </p>
+    </div>
+  </body>
+</html>
