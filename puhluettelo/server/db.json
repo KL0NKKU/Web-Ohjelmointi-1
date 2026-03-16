@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "nimi": "Aku Ankka",
+      "puhelin": "0502432235"
+    },
+    {
+      "id": 2,
+      "nimi": "Hessu Hopo",
+      "puhelin": "0444323433"
+    },
+    {
+      "id": 9,
+      "nimi": "Roope Ankka",
+      "puhelin": "0501111111"
+    },
+    {
+      "nimi": "Elmo Niemi",
+      "puhelin": "123",
+      "id": 10
+    }
+  ]
+}
